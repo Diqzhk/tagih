@@ -74,8 +74,10 @@ tools/       Shanghai opcode checker used by `make check`
 docs/        The original starter-kit README (starter-kit-readme.md)
 ```
 
-`contracts/lib/` (forge-std, OpenZeppelin Contracts) is vendored as plain files so this
-repo builds standalone with no submodule step.
+`contracts/lib/` holds the Solidity libraries (forge-std, OpenZeppelin Contracts). They
+are **not** committed to this repo — fetch them at the pinned versions before building;
+see [`contracts/lib/README.md`](contracts/lib/README.md) for the exact versions and
+commands.
 
 ## Run locally
 
@@ -83,6 +85,12 @@ Prerequisites: Node ≥ 22, [pnpm](https://pnpm.io) 10, [Foundry](https://book.g
 
 ```bash
 pnpm install
+
+# Fetch the pinned Solidity libraries into contracts/lib (not committed — see contracts/lib/README.md)
+git clone https://github.com/foundry-rs/forge-std contracts/lib/forge-std
+git -C contracts/lib/forge-std checkout v1.9.6
+git clone https://github.com/OpenZeppelin/openzeppelin-contracts contracts/lib/openzeppelin-contracts
+git -C contracts/lib/openzeppelin-contracts checkout v5.1.0
 
 # Full test suite: forge build + Shanghai opcode check + unit + fork tests + typecheck
 make check
